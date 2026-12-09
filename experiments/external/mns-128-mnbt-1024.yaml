@@ -1,7 +1,7 @@
 name: mns-128-mnbt-1024
 model: nemotron-3-super-120b
 request_model: nemo128-1024
-endpoint: https://10.160.7.93/enterpriseai
+endpoint: https://host/v1/chat/completions
 apikey: "..."
 workloads: [sweep, sync]
 runs:
