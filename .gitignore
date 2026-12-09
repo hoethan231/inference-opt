@@ -1,9 +1,26 @@
-sample/
-**/__pycache__/**
 .venv/
+venv/
+__pycache__/
+**/__pycache__/**
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
 
 # Measurements: gigabytes of GuideLLM JSON/HTML per run, plus the metrics cache.
 runs/*
+# The append-only index is the one deliberately tracked exception: it is the
+# only committed record of what ran (result files themselves stay local).
+!runs/index.jsonl
 
 # Regenerated from the index by `./bench report`.
 reports/
