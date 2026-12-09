@@ -14,14 +14,15 @@ workloads:
     file: coding-agent-rate.json
     code: rate
     note: >-
-      Coding-agent traffic as a steady 20 req/s Poisson stream. Measures
-      behavior under fixed offered load / saturation. The cheap one.
+      Coding-agent traffic at constant offered rates (10/20/30 req/s,
+      max_concurrent 64). Measures behavior under fixed offered load /
+      saturation.
 
   concurrent:
     file: coding-agent-users.json
     code: users
     note: >-
-      Coding-agent traffic from a fixed number of busy users (8/16/32/64
+      Coding-agent traffic from a fixed number of busy users (4/16
       streams). Measures how latency and throughput scale with concurrency.
 
   decode-heavy:
@@ -43,11 +44,3 @@ workloads:
     code: sweep
     note: >-
       Automatic sweep profile to find max capacity.
-  
-  throughput:
-    file: coding-agent-throughput.json
-    code: tp
-    note: >-
-      Coding-agent traffic in throughput probe mode; pushes concurrency
-      toward max sustainable request completion rate.
-  

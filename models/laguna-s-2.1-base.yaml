@@ -14,7 +14,23 @@ cache_pvc: nemotron-model-cache
 image: vllm/vllm-openai:v0.26.0 # TODO try changing to 0.23 to see if it works
 
 params:
+  # Engine defaults every variant inherits. The Deployment turns these keys
+  # into vLLM flags, so they must all be present (mirrors the Nemotron model
+  # file, which defines the same set itself).
+  PORT: "8000"
+  HF_HOME: /models/huggingface
+  HF_XET_HIGH_PERFORMANCE: "1"
+
+  TENSOR_PARALLEL_SIZE: "1"
+  PIPELINE_PARALLEL_SIZE: "1"
+  DATA_PARALLEL_SIZE: "1"
+  EXPERT_PARALLEL: "0"
+
   MAX_MODEL_LEN: "131072"
+  KV_CACHE_DTYPE: "fp8"
+  MAX_NUM_SEQS: "256"
+  MAX_NUM_BATCHED_TOKENS: "2048"
+  VLLM_ATTENTION_BACKEND: ""
 
   # Cache FlashInfer's JIT kernels on the model volume so they survive pod
   # restarts instead of being rebuilt on every deploy.

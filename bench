@@ -3,7 +3,7 @@
 # bench - the single entry point for everything in this repo.
 #
 #   ./bench run <experiment>        deploy + benchmark every config in a spec
-#   ./bench report <experiment>     plots + leaderboards for what has run
+#   ./bench report <experiment>     plots for what has run
 #   ./bench compare <tag> <tag>     head-to-head delta between two runs
 #   ./bench status | pull | doctor | models | clean
 #

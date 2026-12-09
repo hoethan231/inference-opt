@@ -541,15 +541,14 @@ class Kube:
             )
         except KubectlError as exc:
             return False, str(exc)
-        out = (proc.stdout or "").strip()
+        out = out.strip()
         if "OK" in out:
             return True, out.splitlines()[-1]
-        # The failure is almost always on stderr: an assertion from the script
-        # above, or kubectl itself reporting that the container went away.
-        detail = "\n".join(t for t in (out, (proc.stderr or "").strip()) if t)
-        if not detail:
-            return False, f"exec into {name} exited {proc.returncode} with no output"
-        return False, detail.splitlines()[-1]
+        # `_kubectl` raises on a nonzero exit (handled above), so reaching
+        # here with no OK line means the exec produced unexpected output.
+        if not out:
+            return False, f"exec into {name} produced no output"
+        return False, out.splitlines()[-1]
 
     @contextlib.contextmanager
     def engine_trace(self, log_path: Path) -> Iterator[None]:
